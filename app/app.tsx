@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef, Fragment } from "react";
 import Link from "next/link";
 import { flushSync } from "react-dom";
-import BottomDuo from "@/components/WorkoseniePromo";
-import CoffeeButton from "@/components/CoffeeButton";
+import ShareSection from "@/components/ShareSection";
 import nextDynamic from "next/dynamic";
 import { withTransition } from "@/lib/motion";
 import { nationalDates, regionalDates, RN, DEF } from "@/lib/holidayDates";
@@ -1407,7 +1406,7 @@ function AboutPage({th,t,onBack,lang,setLang,theme,setTheme}) {
         <p style={{fontSize:12,color:th.t3,margin:0}}>{a.footer}</p>
         <button onClick={onBack} style={{marginTop:16,padding:"10px 28px",borderRadius:G.rXs,border:"none",background:th.ac,color:th.ti,fontSize:14,fontWeight:700,fontFamily:F,cursor:"pointer",boxShadow:`0 4px 20px ${th.ac}35`}}>← {t.back}</button>
       </div>
-      <BottomDuo th={th} lang={lang}/>
+      <ShareSection th={th} lang={lang}/>
     </div>
   </div>;
 }
@@ -1572,7 +1571,6 @@ function FrontPage({t,lang,setLang,theme,setTheme,myTeams,onOpenTeam,onDeleteTea
         <ul>{Object.keys(LANG_NAMES).filter(k=>TX[k]).map(k=><li key={k}><button aria-current={k===lang?"true":undefined} onClick={()=>pickLang(k)}><b>{k.toUpperCase()}</b>{LANG_NAMES[k]}</button></li>)}</ul>
       </details>
       <button className="ghost" onClick={cycleTheme} aria-label={L.theme}><FpIcon n={theme==="dark"?"moon":theme==="pink"?"heart":"sun"}/></button>
-      <CoffeeButton lang={lang}/>
     </div></header>
 
     <main>
@@ -1657,7 +1655,7 @@ function FrontPage({t,lang,setLang,theme,setTheme,myTeams,onOpenTeam,onDeleteTea
           <ul>{Array.from({length:g.b-g.a+1},(_,i)=>g.a+i).map(n=><li key={n}><b>{a["f"+n]}</b><span>{a["f"+n+"d"]}</span></li>)}</ul>
         </div>)}</div>
       </section>}
-      <div className="wrap"><BottomDuo th={th} lang={lang} provenRead/></div>
+      <div className="wrap"><ShareSection th={th} lang={lang}/></div>
     </main>
     {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load on purpose: the privacy page is English and must not inherit the language this screen set on <html> */}
     <footer className="foot"><div className="wrap"><span className="sp">© {CY} {t.brand} · {L.free}</span><button onClick={onAbout}>{L.about}</button><a href={"mailto:"+CONTACT_EMAIL} style={{color:"var(--ink-2)",fontWeight:600,minHeight:44,display:"inline-flex",alignItems:"center"}}>{L.contact}: {CONTACT_EMAIL}</a>{TEMPLATE_PATH[lang]&&<a href={TEMPLATE_PATH[lang]} rel={indexable(lang,"template")?undefined:"nofollow"} style={{color:"var(--ink-2)",fontWeight:600,textDecoration:"none",minHeight:44,display:"inline-flex",alignItems:"center"}}>{TEMPLATE_LINK[lang].replace("{y}",String(TEMPLATE_YEAR))}</a>}{(["about","embed"] as const).map(p=>pagePath(p,lang)?<a key={p} href={pagePath(p,lang)} rel={pageRel(p,lang)} style={{color:"var(--ink-2)",fontWeight:600,textDecoration:"none",minHeight:44,display:"inline-flex",alignItems:"center"}}>{PAGE_LINK[p][lang]}</a>:null)}<a href="/privacy" style={{color:"var(--ink-2)",fontWeight:600,textDecoration:"none",minHeight:44,display:"inline-flex",alignItems:"center"}}>{X("privacy")}</a></div></footer>

@@ -4,8 +4,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from "react";
 import qrcode from "qrcode-generator";
 import { createPortal, flushSync } from "react-dom";
-import BottomDuo from "@/components/WorkoseniePromo";
-import CoffeeButton from "@/components/CoffeeButton";
+import ShareSection from "@/components/ShareSection";
 import nextDynamic from "next/dynamic";
 import TodayTiles from "@/components/v3/TodayTiles";
 import Tour, { plannerSteps } from "@/components/v3/Tour";
@@ -2009,7 +2008,6 @@ export default function WS({team,rawTeam=null,onYear=null,onUpdate,onGoHome,onDe
       <div style={{display:"flex",alignItems:"center",gap:3,minWidth:0,flexWrap:"wrap",justifyContent:"flex-end",...(mob?{flexShrink:0,rowGap:1}:{})}}>
         {false&&<button type="button" className="v3-inbox-btn" onClick={()=>setShowInbox(true)} aria-label={V("inboxBadge",{n:pendN})} title={V("inbox")} style={{color:th.ac,background:th.al,borderColor:th.gbd||th.bd}}>✓{!mob&&<span>{V("inbox")}</span>}{pendN>0&&<b>{pendN}</b>}</button>}
         {!viewOnly&&<span data-tour="share" style={{display:"contents"}}><Btn th={th} v="secondary" sz="sm" icon="share" label={mob?t.sh:undefined} onClick={()=>setShowSh(true)}>{mob?"":t.sh}</Btn></span>}
-        <CoffeeButton lang={lang} iconOnly={mob}/>
 
       </div>
       <i className="tvp-progress" aria-hidden="true" style={{background:th.ac}}/>
@@ -2244,7 +2242,7 @@ export default function WS({team,rawTeam=null,onYear=null,onUpdate,onGoHome,onDe
           onXlsx={()=>exportXLSX(team,t)} onPdf={()=>R("generatePDFReport")(team,t)}
           onNextYear={onYear&&yr<YEAR_MAX?()=>{setShowYE(false);onYear(yr+1);}:null}/>}
         <FadeIn delay={200}><VisitCounter th={th}/></FadeIn>
-        <BottomDuo th={th} lang={lang} compact/>
+        <ShareSection th={th} lang={lang} compact/>
 </main>
     </div>
 

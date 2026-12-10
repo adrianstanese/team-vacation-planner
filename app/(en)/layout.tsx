@@ -84,7 +84,7 @@ const jsonLd = {
         { "@type": "Question", name: "Do I need to create an account?",
           acceptedAnswer: { "@type": "Answer", text: "No. There are no accounts or passwords. Create a team and share its link; anyone with the link can view the team, and members can protect their own entries with a PIN." }},
         { "@type": "Question", name: "Is it really free?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. It is free, with no premium tiers, no ad networks and no tracking. You may see a link to Workoșenie, another tool by the same maker." }},
+          acceptedAnswer: { "@type": "Answer", text: "Yes. It is free, with no premium tiers, no ad networks and no tracking." }},
       ],
     },
     { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL },
